@@ -1,10 +1,12 @@
-# Ingesting the data
+# Phase 0
+
+## Ingesting the data
 
 - Download the data set from 'data/source/data.txt'
 
 - create the docker container > mcr.microsoft.com/mssql/server:2022-latest
 
-# Docker setup
+## Docker setup
 
 -  Docker Desktop – to run the SQL Server container.
 -  Microsoft SQL Server Docker image is the actual database engine.
@@ -20,7 +22,7 @@ docker run \
 ```
 
 
-# SQL Server (mssql) extension setup in vscode
+## SQL Server (mssql) extension setup in vscode
 
 Open VS Code:
 1. Go to Extensions.
@@ -47,7 +49,7 @@ Follow these setup while creating the adding the connection
 - This extension is your SQL client. You don't need to install a separate database administration application.
 
 
-# Install the dependensies from the requirements
+## Install the dependensies from the requirements
 
 ```
 python -m pip install -r requirements.txt \
@@ -58,7 +60,7 @@ python -m pip install -r requirements.txt \
 
 ```
 
-# Ensure you have ODBC Driver 17 or 18 for SQL Server installed on your OS
+## Ensure you have ODBC Driver 17 or 18 for SQL Server installed on your OS
 
 ```
 
@@ -80,7 +82,7 @@ sudo ACCEPT_EULA=Y apt install -y msodbcsql18
 ```
 
 
-# Ingestion
+## Ingestion
 
 ```
 python scripts/ingest_legacy_data.py
@@ -88,7 +90,7 @@ python scripts/ingest_legacy_data.py
 ```
 
 
-# test the data ingestion
+## test the data ingestion
 
 ctrl + n
 click on the select language
@@ -98,3 +100,48 @@ type this iside the file and execute it
 
 
 SELECT COUNT(*) AS total_rows FROM dbo.TBL_SC_FLEET_HIST_RAW;
+
+
+
+# Phase 1
+
+## SOP Ingestion
+
+- https://app.pinecone.io/ > get api key
+- Use it in .env
+- run python scripts\ingest_sop_pinecone.py
+
+
+# Phase 2
+
+## Data Security
+
+- Click on file : scripts\setup_security_and_view.sql
+- VS-code will show you Start button directly on top else run like we were running the commands previously.
+- Once done, create a new connection now with Agent-Profile
+
+```
+* Profile Name: agent-fde-ro
+* Connection Group: Leave it on <Default>
+* Input type: Select Parameters (Do not click "Load from Connection String", "Browse Azure", or "Browse Fabric")
+* Server name*: localhost
+* Port: 1433
+* Trust server certificate: 🟩 Check this box / Turn it ON
+* Authentication type*: SQL Login
+* User name*: USR_FDE_RO
+* Password*: AgentPassword2026!
+* Save Password: 🟩 Check this box / Turn it ON
+* Database name: Type master (or click "Select a database" and select master)
+* Encrypt: Change this from Mandatory to Optional (or False)
+
+```
+
+Connect and test below commands :
+
+```
+-- TEST 1: This SHOULD work perfectly (Access to clean view)
+SELECT TOP 5 * FROM FDE_VIEWS.VW_ACTIVE_FLEET;
+
+-- TEST 2: This SHOULD fail instantly (Access to raw legacy table is DENIED)
+SELECT TOP 5 * FROM dbo.TBL_SC_FLEET_HIST_RAW;
+```
