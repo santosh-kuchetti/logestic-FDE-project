@@ -46,3 +46,55 @@ Follow these setup while creating the adding the connection
 
 - This extension is your SQL client. You don't need to install a separate database administration application.
 
+
+# Install the dependensies from the requirements
+
+```
+python -m pip install -r requirements.txt \
+    --resume-retries 20 \
+    --retries 10 \
+    --timeout 120 \
+    --no-cache-dir
+
+```
+
+# Ensure you have ODBC Driver 17 or 18 for SQL Server installed on your O
+
+```
+
+curl -fsSLO https://packages.microsoft.com/config/ubuntu/26.04/packages-microsoft-prod.deb
+
+# Register the repository
+sudo dpkg -i packages-microsoft-prod.deb
+
+
+# remove the downloaded file:
+rm packages-microsoft-prod.deb
+
+
+sudo apt update
+
+# Install the driver
+sudo ACCEPT_EULA=Y apt install -y msodbcsql18
+
+```
+
+
+# Ingestion
+
+```
+python scripts/ingest_legacy_data.py
+
+```
+
+
+# test the data ingestion
+
+ctrl + n
+click on the select language
+
+select sql
+type this iside the file and execute it
+
+
+SELECT COUNT(*) AS total_rows FROM dbo.TBL_SC_FLEET_HIST_RAW;
