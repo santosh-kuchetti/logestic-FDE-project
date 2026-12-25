@@ -58,7 +58,7 @@ python -m pip install -r requirements.txt \
 
 ```
 
-# Ensure you have ODBC Driver 17 or 18 for SQL Server installed on your O
+# Ensure you have ODBC Driver 17 or 18 for SQL Server installed on your OS
 
 ```
 
