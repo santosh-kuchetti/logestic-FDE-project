@@ -11,6 +11,7 @@ project_root = script_dir.parents[0] # climbs up 1 levels to project root
 
 load_dotenv(project_root / ".env")
 
+# data source path
 data_path = project_root / "data" / "raw" / "dynamic_supply_chain_logistics_dataset.csv"
 
 db_host = os.getenv("SQL_SERVER_HOST", "localhost")
@@ -23,6 +24,12 @@ print(f"Loading CSV from {data_path}...")
 df = pd.read_csv(data_path)
 
 # 2. Map clean columns to a messy 2000s legacy enterprise schema
+# ================================================================================
+# mapping the csv columns data to match it with the legacy columns 
+# and to store it with the legacy column and it can be further used
+# to create Semantic View where we can re-map the columns further in a way
+# AI can understand
+# =================================================================================
 legacy_mapping = {
     'timestamp': 'TS_UTC',
     'vehicle_gps_latitude': 'V_LAT',

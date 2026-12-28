@@ -19,7 +19,7 @@ load_dotenv(dotenv_path=project_root / ".env")
 
 PINECONE_API_KEY = os.getenv("PINECONE_API_KEY")
 
-
+# To cache the model, so everytime we interact with the streamlit, it can use the cached model, no need to re-reun the model again which takes lot of time
 def get_cached_huggingface_embeddings(model_name: str):
     """
     Loads and locks the HuggingFace model weights into the machine's global RAM.
